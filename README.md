@@ -22,12 +22,13 @@
 - **JWT Authentication**: Secure admin login system
 
 ### Voice Commands
-- `"ek butter chicken table 3"` → Add 1 butter chicken to table 3
-- `"do naan aur ek lassi table 5"` → Add 2 naan and 1 lassi to table 5
-- `"remove 1 coke table 4"` → Remove item
-- `"generate bill table 4"` → Generate bill
-- `"clear table 6"` → Reset table
-- `"customer name Rahul table 3"` → Set customer name
+- `"ek butter chicken table 3"` → Add items in Hindi/English
+- `"two naan and one lassi table 5"` → Fully English command
+- `"remove 1 coke table 4"` → Decrement item quantity by voice
+- `"generate bill table 4"` / `"bill banao"` → Lock table and calculate tax
+- `"clear table 6"` / `"saaf karo"` → Reset table to idle state
+- `"merge table 1 with table 2"` → Connect physical tables in the UI
+- `"customer name Rahul table 3"` → Sync customer details for the final receipt
 
 ## 🛠️ Tech Stack
 
@@ -49,10 +50,14 @@
 - **Deepgram Nova-2** for speech-to-text
 
 ### Voice Architecture
-- **Deepgram WebSocket**: Real-time streaming with Hindi+English bilingual support
-- **Voice Processing Pipeline**: Normalizer → Intent Parser → Executor
-- **Duplicate Prevention**: 3-second command deduplication
-- **Hindi Number Support**: ek=1, do=2, teen=3, char=4, paanch=5, chhe=6, saat=7, aath=8, nau=9, das=10
+- **Deepgram WebSocket**: Real-time streaming with **Trilingual** support (Hindi, English, and Gujarati).
+- **Voice Processing Pipeline**: Normalizer → Intent Parser → Context Manager → Executor.
+- **Context Recovery**: Remembers the "active table" so you don't have to repeat the table number for every item.
+- **Deduplication**: 3-second command window to prevent accidental double-orders.
+- **Number Support**:
+  - **English**: one, two, three...
+  - **Hindi**: ek, do, teen... (including १, २, ३ script)
+  - **Gujarati**: ek, be, tran... (including ૧, ૨, ૩ script)
 
 ## 📋 Menu Items (40+)
 
