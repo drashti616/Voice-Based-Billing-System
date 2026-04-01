@@ -1,6 +1,8 @@
 # VoicePOS — AI Voice-Powered Indian Restaurant Billing System
 
-A hackathon-winning, full-stack, real-time restaurant billing system where waiters manage tables and orders entirely by voice using Deepgram's real-time speech-to-text API. No typing needed during service. Admins get a rich analytics dashboard.
+> [!IMPORTANT]
+> **Project Status: Work in Progress (WIP)** 🏗️
+> This project is currently under active development. While the core voice-processing engine and billing logic are functional, some advanced analytics and edge-case handling are still being refined.
 
 ## 🚀 Features
 
@@ -12,9 +14,9 @@ A hackathon-winning, full-stack, real-time restaurant billing system where waite
 - **Bill Generation**: Automatic bill calculation with 5% GST
 - **Real-time Updates**: Live table status updates via Socket.io
 
-### Admin Dashboard
+### Admin Dashboard (Standard GUI)
 - **Analytics Dashboard**: Revenue charts, top items, and performance metrics
-- **Menu Management**: Add/edit/delete menu items with voice aliases
+- **Menu Management**: Add/edit/delete menu items and manage voice aliases
 - **Bill History**: Complete transaction history with filtering
 - **Table Management**: Live table status and manual reset capabilities
 - **JWT Authentication**: Secure admin login system
@@ -249,6 +251,14 @@ Bill receipts are optimized for thermal printers:
 - Clean layout with all necessary details
 - Print-friendly CSS
 - One-click print functionality
+
+## 🗺️ Project Roadmap
+
+Current focus areas:
+- [ ] **Voice-Enabled Admin Panel**: Enabling voice-driven menu management and data queries for admins.
+- [ ] **Manager Dashboard Voice Port**: Adding voice status checks for managers to ask "which table is empty?".
+- [ ] **Advanced NLP Handling**: Improving multi-item command parsing.
+- [ ] **Native Mobile App**: Porting the waiter interface to React Native.
 
 ## 🐛 Troubleshooting
 
